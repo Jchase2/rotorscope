@@ -116,8 +116,10 @@ So esp-hal 1.2.3 alone gives an image that links and cannot boot.
 tools/check-s3-boot.sh firmware/node-wifi/target/xtensa-esp32s3-none-elf/release/node-wifi
 ```
 
-**Evidence.** Compile-checked only, not run on a board (2026-12-15, `esp` toolchain 1.100.0.0): the S3
-builds of `rid-beacon`, `node-wifi` and `node-ble` link and pass `tools/check-s3-boot.sh`. Images
+**Evidence** (2026-12-15, `esp` toolchain 1.100.0.0). The S3 builds of `rid-beacon`, `node-wifi` and
+`node-ble` link and pass `tools/check-s3-boot.sh`. All three boot and run on an S3 (chip revision
+v0.2), and the ten tests `tools/bench/run.py` has for one S3 and one C5 passed: 2.4 GHz Wi-Fi beacon
+and NAN, and Bluetooth legacy, extended and Long Range, each way. Images
 built earlier with esp-hal 1.2.2, the unpatched xtensa-lx-rt and only a linker-script workaround fail
 that check, and on the bench stopped after "Loaded app from partition". The S3 `hub` still does not
 link, for its known RAM overflow alone (docs/dev/gotchas.md).
